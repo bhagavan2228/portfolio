@@ -1,0 +1,3131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhagavan Muthineni — Java Full Stack Developer</title>
+  <meta name="description" content="Personal portfolio of Bhagavan Muthineni — Java Full Stack Developer building secure, AI-powered full stack apps with Java, Spring Boot, React.js, and MySQL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07070a;
+      --bg-elev: #0e0e13;
+      --surface: rgba(20, 20, 27, 0.62);
+      --surface-strong: rgba(24, 24, 32, 0.86);
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --fg: #f2f0eb;
+      --fg-dim: #a9a7b0;
+      --muted: #6f6d78;
+      --ink-dark: #0b0b10;
+      --accent: #b3a4ff;
+      --accent-deep: #6d5bff;
+      --warm: #ff8f6b;
+      --ok: #5fe0a8;
+      --warn: #f5c451;
+      --max: 1440px;
+      --pad: clamp(1rem, 4vw, 3.5rem);
+      --radius: 28px;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-serif: "Instrument Serif", "Times New Roman", Georgia, serif;
+      --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--ink-dark);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: clip;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+    }
+
+    em, .serif {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Fixed Backdrop Stack */
+    .scene-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .scene-fallback {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(36vw 36vw at 74% 44%, rgba(109, 91, 255, 0.08), transparent 70%),
+        radial-gradient(24vw 24vw at 22% 52%, rgba(179, 164, 255, 0.04), transparent 70%);
+    }
+
+    #orbCanvas,
+    #ringCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    .grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.065;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grainShift 0.8s steps(6, end) infinite;
+    }
+
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-2%, 3%); }
+      40% { transform: translate(2%, -2%); }
+      60% { transform: translate(-3%, -1%); }
+      80% { transform: translate(1%, 2%); }
+      100% { transform: translate(0, 0); }
+    }
+
+    /* Custom Cursor */
+    @media (hover: hover) and (pointer: fine) {
+      html.has-cursor, html.has-cursor * {
+        cursor: none !important;
+      }
+    }
+
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    html.has-cursor .cursor-dot,
+    html.has-cursor .cursor-ring {
+      opacity: 1;
+    }
+
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--fg);
+      mix-blend-mode: difference;
+      transform: translate(-50%, -50%);
+    }
+
+    .cursor-ring {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 240, 235, 0.45);
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--ink-dark);
+      transition: width 0.28s var(--ease-out), height 0.28s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .cursor-ring.is-hover {
+      width: 58px;
+      height: 58px;
+      border-color: var(--accent);
+      background: rgba(179, 164, 255, 0.12);
+    }
+
+    .cursor-ring.is-open {
+      width: 88px;
+      height: 88px;
+      background: var(--fg);
+      border-color: var(--fg);
+    }
+
+    .cursor-ring__label {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .cursor-ring.is-open .cursor-ring__label {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Layout Helpers */
+    .wrap {
+      position: relative;
+      z-index: 3;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding-inline: var(--pad);
+    }
+
+    section {
+      position: relative;
+      z-index: 3;
+      padding-block: clamp(5rem, 10vw, 9.5rem);
+    }
+
+    /* Pulse Dot */
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 10px rgba(95, 224, 168, 0.8);
+      flex-shrink: 0;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    /* Rolling character hover link */
+    .roll {
+      display: inline-flex;
+      overflow: hidden;
+      line-height: 1.15;
+    }
+
+    .roll__char {
+      display: inline-block;
+      position: relative;
+      transition: transform 0.36s var(--ease-out);
+      transition-delay: calc(var(--i, 0) * 18ms);
+    }
+
+    .roll__char::after {
+      content: attr(data-c);
+      position: absolute;
+      left: 0;
+      top: 100%;
+      color: var(--fg);
+    }
+
+    a:hover .roll__char,
+    button:hover .roll__char {
+      transform: translateY(-100%);
+    }
+
+    /* Navbar */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 76px;
+      padding-inline: var(--pad);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .nav::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(8, 8, 11, 0.86), rgba(8, 8, 11, 0));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      z-index: -1;
+    }
+
+    .nav--scrolled::before {
+      opacity: 1;
+    }
+
+    .nav--hidden {
+      transform: translateY(-110px);
+    }
+
+    .nav__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      justify-self: start;
+      font-weight: 500;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+
+    .nav__mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff, #c9bcff 35%, #6d5bff 70%, #1b1530);
+      box-shadow: 0 0 20px rgba(109, 91, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(14, 14, 19, 0.62);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.35rem;
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+    }
+
+    .nav__links a {
+      padding: 0.48rem 0.95rem;
+      font-size: 0.86rem;
+      color: var(--fg-dim);
+      border-radius: 999px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .nav__links a:hover,
+    .nav__links a.is-active {
+      color: var(--fg);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav__right {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav__clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--fg-dim);
+      white-space: nowrap;
+    }
+
+    .nav__cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 1.15rem;
+      border-radius: 999px;
+      background: var(--fg);
+      color: var(--ink-dark);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: transform 0.3s var(--ease-out), background-color 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .nav__cta:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .nav__burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(14, 14, 19, 0.7);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Section Header */
+    .section-head {
+      margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .section-head__meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-dim);
+      margin-bottom: 1.15rem;
+    }
+
+    .section-head__num {
+      color: var(--accent);
+    }
+
+    .section-head__rule {
+      width: 48px;
+      height: 1px;
+      background: var(--line-strong);
+      display: inline-block;
+    }
+
+    .section-head__title {
+      font-size: clamp(2.4rem, 6.5vw, 5.75rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      color: var(--fg);
+    }
+
+    .section-head__title em {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100svh;
+      padding-top: 112px;
+      padding-bottom: clamp(2rem, 4vw, 3.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(14, 14, 19, 0.55);
+      backdrop-filter: blur(12px);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-dim);
+      width: fit-content;
+    }
+
+    .hero__center {
+      margin-block: auto;
+      padding-block: clamp(2.2rem, 5vw, 4rem);
+    }
+
+    .hero__title {
+      font-size: clamp(3.75rem, 13.5vw, 13rem);
+      font-weight: 500;
+      line-height: 0.86;
+      letter-spacing: -0.065em;
+      color: var(--fg);
+    }
+
+    .hero__row2 {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 0.04em;
+    }
+
+    .hero__serif-name {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, var(--fg) 15%, var(--accent) 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding-right: 0.08em;
+    }
+
+    .hero__role-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      text-align: right;
+      line-height: 1.5;
+      padding-bottom: 0.6rem;
+    }
+
+    .hero__divider {
+      height: 1px;
+      width: 100%;
+      background: var(--line);
+      margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .hero__bottom {
+      display: grid;
+      grid-template-columns: 1.25fr auto auto;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero__lede {
+      font-size: clamp(1rem, 1.25vw, 1.15rem);
+      color: var(--fg-dim);
+      max-width: 560px;
+      line-height: 1.55;
+    }
+
+    .hero__lede em {
+      color: var(--fg);
+      font-size: 1.16em;
+    }
+
+    .hero__ctas {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      height: 52px;
+      padding: 0 0.55rem 0 1.45rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-out), border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateY(100%);
+      transition: transform 0.4s var(--ease-out);
+      z-index: 0;
+    }
+
+    .btn:hover::before {
+      transform: translateY(0);
+    }
+
+    .btn > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn--primary {
+      background: var(--fg);
+      color: var(--ink-dark);
+    }
+
+    .btn--primary::before {
+      background: var(--accent);
+    }
+
+    .btn--ghost {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line-strong);
+      color: var(--fg);
+    }
+
+    .btn--ghost::before {
+      background: var(--fg);
+    }
+
+    .btn--ghost:hover {
+      color: var(--ink-dark);
+      border-color: var(--fg);
+    }
+
+    .btn__icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      transition: transform 0.35s var(--ease-out), background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .btn--primary .btn__icon {
+      background: var(--ink-dark);
+      color: var(--fg);
+    }
+
+    .btn--ghost .btn__icon {
+      border: 1px solid var(--line-strong);
+      color: var(--fg);
+    }
+
+    .btn--ghost:hover .btn__icon {
+      border-color: rgba(11, 11, 16, 0.2);
+      color: var(--ink-dark);
+    }
+
+    .btn:hover .btn__icon {
+      transform: rotate(35deg);
+    }
+
+    .hero__meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      line-height: 1.7;
+    }
+
+    .hero__scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--fg);
+      margin-top: 0.25rem;
+    }
+
+    .hero__scroll::before {
+      content: "";
+      width: 1px;
+      height: 14px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* Split char animation on load */
+    .split-reveal {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+
+    .split-reveal__inner {
+      display: inline-block;
+      transform: translateY(108%);
+      animation: riseIn 0.9s var(--ease-out) forwards;
+      animation-delay: var(--d, 0ms);
+    }
+
+    @keyframes riseIn {
+      to { transform: translateY(0); }
+    }
+
+    /* (01) About */
+    .about__grid {
+      display: grid;
+      grid-template-columns: 0.38fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .about__aside-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--fg-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .about__text {
+      font-size: clamp(1.5rem, 2.85vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.035em;
+      color: var(--fg);
+    }
+
+    .scroll-words .w {
+      color: var(--muted);
+      transition: color 0.35s ease;
+    }
+
+    .scroll-words .w.lit {
+      color: var(--fg);
+    }
+
+    .about__meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: clamp(2.5rem, 5vw, 4rem);
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .about__meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .about__meta-val {
+      font-size: 0.95rem;
+      color: var(--fg-dim);
+    }
+
+    /* Marquee */
+    .marquee-band {
+      position: relative;
+      margin-top: clamp(4rem, 7vw, 6.5rem);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding-block: clamp(1.8rem, 3.5vw, 2.8rem);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .marquee-label-wrap {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      justify-content: center;
+      margin-top: clamp(4rem, 7vw, 6.5rem);
+      margin-bottom: calc(-1 * clamp(4rem, 7vw, 6.5rem) - 13px);
+    }
+
+    .marquee-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.25rem 0.9rem;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      align-items: baseline;
+      gap: clamp(1.5rem, 3vw, 2.8rem);
+      animation: marquee 34s linear infinite;
+    }
+
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      font-weight: 300;
+      letter-spacing: -0.04em;
+      color: var(--fg);
+      white-space: nowrap;
+    }
+
+    .marquee-item.is-serif {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--fg-dim);
+      font-weight: 400;
+    }
+
+    .marquee-star {
+      color: var(--accent);
+      font-size: clamp(1.1rem, 2.2vw, 1.8rem);
+      align-self: center;
+    }
+
+    /* Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      margin-top: clamp(3.5rem, 6vw, 5.5rem);
+    }
+
+    .stat {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat__num {
+      font-size: clamp(3rem, 6.5vw, 6rem);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+    }
+
+    .stat__plus {
+      color: var(--accent);
+    }
+
+    .stat__label {
+      margin-top: 0.65rem;
+      font-size: 0.92rem;
+      color: var(--fg-dim);
+    }
+
+    /* (02) Skills / Toolkit */
+    .toolkit__grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .cloud-stage {
+      position: relative;
+      height: clamp(340px, 42vw, 480px);
+      display: grid;
+      place-items: center;
+      perspective: 900px;
+      user-select: none;
+    }
+
+    .cloud-core {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(242, 240, 235, 0.25), rgba(109, 91, 255, 0.22) 55%, rgba(8, 8, 11, 0.1));
+      border: 1px solid rgba(179, 164, 255, 0.25);
+      box-shadow: 0 0 70px rgba(109, 91, 255, 0.28);
+      pointer-events: none;
+    }
+
+    .cloud-tag {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(14, 14, 19, 0.75);
+      color: var(--fg);
+      white-space: nowrap;
+      will-change: transform, opacity;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .cloud-tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .skill-groups {
+      border-top: 1px solid var(--line);
+    }
+
+    .skill-group {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 1.25rem;
+      padding-block: 1.35rem;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .skill-group__head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--fg);
+    }
+
+    .skill-group__num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+    }
+
+    .skill-group__items {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .skill-group__items li {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.32rem 0.78rem;
+      font-size: 0.84rem;
+      color: var(--fg-dim);
+      background: rgba(255, 255, 255, 0.02);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .skill-group:hover .skill-group__items li {
+      border-color: var(--line-strong);
+      color: var(--fg);
+    }
+
+    /* (03) Experience */
+    .exp__layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1.75rem, 3.5vw, 2.75rem);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .exp-card__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .exp-card__company {
+      font-size: clamp(1.75rem, 3vw, 2.65rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    .exp-card__role {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--fg-dim);
+      margin-top: 0.25rem;
+    }
+
+    .exp-card__loc {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 0.45rem;
+    }
+
+    .exp-card__date {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--fg);
+    }
+
+    .exp-card__rule {
+      height: 1px;
+      background: var(--line);
+      margin-block: 1.65rem;
+    }
+
+    .exp-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .exp-metric__val {
+      font-size: clamp(2.1rem, 3.4vw, 3.2rem);
+      font-weight: 300;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .exp-metric__val span {
+      color: var(--accent);
+    }
+
+    .exp-metric__desc {
+      margin-top: 0.45rem;
+      font-size: 0.88rem;
+      color: var(--fg-dim);
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 1.25rem;
+      color: var(--fg-dim);
+      font-size: 0.95rem;
+    }
+
+    .exp-bullets li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .exp-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .exp-link:hover {
+      text-decoration: underline;
+    }
+
+    /* (04) Selected Work / Sticky Stacking Project Cards */
+    .work__intro {
+      color: var(--fg-dim);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-top: 1.25rem;
+    }
+
+    .projects-stack {
+      display: grid;
+      gap: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .card {
+      --hue: #8f7bff;
+      position: sticky;
+      top: calc(92px + var(--stack, 0) * 18px);
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      display: grid;
+      grid-template-columns: 1fr 1.02fr;
+      gap: clamp(1.5rem, 3.5vw, 3rem);
+      align-items: stretch;
+      overflow: hidden;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 30px 90px -30px rgba(0, 0, 0, 0.75);
+      transition: transform 0.35s var(--ease-out), border-color 0.3s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(60% 70% at 85% 20%, color-mix(in srgb, var(--hue) 16%, transparent), transparent 70%);
+      pointer-events: none;
+    }
+
+    .card:hover {
+      border-color: color-mix(in srgb, var(--hue) 45%, rgba(255, 255, 255, 0.16));
+    }
+
+    .tilt__glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.08), transparent 60%);
+      z-index: 2;
+    }
+
+    .card:hover .tilt__glare {
+      opacity: 1;
+    }
+
+    .card__left {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card__meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card__idx {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--hue);
+      color: var(--hue);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .card__cat {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+    }
+
+    .card__title {
+      font-size: clamp(1.8rem, 3vw, 2.9rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: var(--fg);
+    }
+
+    .card__sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--hue);
+      margin-top: 0.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .card__desc {
+      font-size: 0.96rem;
+      color: var(--fg-dim);
+      margin-bottom: 1rem;
+    }
+
+    .card__bullets {
+      list-style: none;
+      display: grid;
+      gap: 0.42rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .card__bullets li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.88rem;
+      color: var(--fg-dim);
+    }
+
+    .card__bullets li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--hue);
+    }
+
+    .card__metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .card__metric-val {
+      font-size: clamp(1.75rem, 2.6vw, 2.45rem);
+      font-weight: 300;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--fg);
+    }
+
+    .card__metric-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--fg-dim);
+      margin-top: 0.35rem;
+    }
+
+    .card__foot {
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .card__stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .card__stack span {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 999px;
+      padding: 0.28rem 0.62rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--fg-dim);
+    }
+
+    .card__action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--fg);
+    }
+
+    .card__action-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      transition: transform 0.3s var(--ease-out), border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .card__action:hover .card__action-circle {
+      background: var(--hue);
+      border-color: var(--hue);
+      color: var(--ink-dark);
+      transform: rotate(35deg);
+    }
+
+    /* Card Right Visual Panel */
+    .card__visual-link {
+      position: relative;
+      z-index: 3;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(8, 8, 12, 0.85);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+
+    .card__visual-link:hover {
+      border-color: color-mix(in srgb, var(--hue) 50%, rgba(255, 255, 255, 0.16));
+    }
+
+    .vis-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--fg-dim);
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .vis-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--hue);
+    }
+
+    .vis-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--hue);
+      box-shadow: 0 0 8px var(--hue);
+    }
+
+    .vis-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.9rem;
+      padding-block: 1rem;
+    }
+
+    .vis-nodes {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .vis-node {
+      flex: 1;
+      min-width: 72px;
+      text-align: center;
+      padding: 0.6rem 0.4rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--fg-dim);
+    }
+
+    .vis-node.is-hi {
+      border-color: var(--hue);
+      color: var(--fg);
+      background: color-mix(in srgb, var(--hue) 12%, transparent);
+    }
+
+    .vis-rows {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .vis-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .vis-badge {
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      border: 1px solid color-mix(in srgb, var(--hue) 50%, transparent);
+      color: var(--hue);
+      background: color-mix(in srgb, var(--hue) 12%, transparent);
+    }
+
+    .vis-bar-wrap {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .vis-bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .vis-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--hue), var(--fg));
+    }
+
+    .vis-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line);
+    }
+
+    /* (05) Education & Certifications */
+    .subhead {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-dim);
+      margin-bottom: 1.75rem;
+    }
+
+    .subhead__num {
+      color: var(--accent);
+    }
+
+    .timeline {
+      list-style: none;
+      position: relative;
+      padding-left: 1.8rem;
+      border-left: 1px solid var(--line);
+      margin-bottom: clamp(4rem, 7vw, 6rem);
+    }
+
+    .timeline__item {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding-bottom: 1.75rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .timeline__item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline__item::before {
+      content: "";
+      position: absolute;
+      left: calc(-1.8rem - 5px);
+      top: 0.45rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1.5px solid var(--accent);
+    }
+
+    .timeline__school {
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .timeline__deg {
+      font-size: 0.96rem;
+      color: var(--fg-dim);
+      margin-top: 0.25rem;
+    }
+
+    .timeline__right {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .timeline__score {
+      color: var(--fg);
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline__years {
+      color: var(--muted);
+    }
+
+    /* Interactive Hover-Flip List (Achievements & Certifications) */
+    .ach__list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+      margin-bottom: clamp(3rem, 5vw, 4.5rem);
+    }
+
+    .ach__row {
+      border-bottom: 1px solid var(--line);
+      padding: 1.35rem 1.25rem;
+      transition: background-color 0.35s var(--ease-out), color 0.35s ease;
+    }
+
+    .ach__row-top {
+      display: grid;
+      grid-template-columns: 56px 1.3fr 1fr auto;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .ach__idx {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    .ach__title {
+      font-size: clamp(1.35rem, 2.8vw, 2.35rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+    }
+
+    .ach__org {
+      font-size: 0.95rem;
+      color: var(--fg-dim);
+    }
+
+    .ach__tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--fg-dim);
+      text-transform: uppercase;
+    }
+
+    .ach__detail {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      padding-left: calc(56px + 1.25rem);
+      transition: max-height 0.4s var(--ease-out), opacity 0.3s ease, margin-top 0.3s ease;
+      font-size: 0.94rem;
+    }
+
+    .ach__row:hover {
+      background: var(--fg);
+      color: var(--ink-dark);
+    }
+
+    .ach__row:hover .ach__idx,
+    .ach__row:hover .ach__org,
+    .ach__row:hover .ach__tag {
+      color: var(--ink-dark);
+    }
+
+    .ach__row:hover .ach__detail {
+      max-height: 110px;
+      opacity: 0.78;
+      margin-top: 0.65rem;
+      color: var(--ink-dark);
+    }
+
+    /* (06) Contact */
+    .contact {
+      text-align: center;
+      padding-block: clamp(6rem, 12vw, 10rem);
+    }
+
+    .contact__title {
+      font-size: clamp(2.8rem, 9.5vw, 9rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: -0.06em;
+      text-shadow: 0 10px 80px rgba(0, 0, 0, 0.65);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .contact__title em {
+      color: var(--accent);
+    }
+
+    .contact__sub {
+      color: var(--fg-dim);
+      font-size: clamp(1rem, 1.35vw, 1.2rem);
+      max-width: 560px;
+      margin: 1.75rem auto 2.5rem;
+    }
+
+    .contact__actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: clamp(3.5rem, 6vw, 5rem);
+    }
+
+    .contact__email {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      height: 64px;
+      padding: 0 0.55rem 0 1.75rem;
+      border-radius: 999px;
+      background: var(--fg);
+      color: var(--ink-dark);
+      font-size: clamp(0.92rem, 1.3vw, 1.08rem);
+      font-weight: 500;
+      box-shadow: 0 20px 60px -20px rgba(179, 164, 255, 0.55);
+      transition: transform 0.35s var(--ease-out), background-color 0.3s ease;
+    }
+
+    .contact__email:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .contact__email-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--ink-dark);
+      color: var(--fg);
+      display: grid;
+      place-items: center;
+    }
+
+    .contact__copy {
+      height: 64px;
+      padding: 0 1.6rem;
+      border-radius: 999px;
+      background: rgba(14, 14, 19, 0.6);
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-dim);
+      cursor: pointer;
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .contact__copy:hover {
+      border-color: var(--fg);
+      color: var(--fg);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .contact__strip {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact__cell {
+      position: relative;
+      padding: 1.5rem 1.25rem;
+      text-align: left;
+      border-right: 1px solid var(--line);
+      transition: background-color 0.25s ease;
+    }
+
+    .contact__cell:last-child {
+      border-right: none;
+    }
+
+    .contact__cell:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .contact__cell-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact__cell-val {
+      font-size: 0.98rem;
+      color: var(--fg);
+    }
+
+    .contact__cell-arrow {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      color: var(--fg-dim);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .footer {
+      position: relative;
+      z-index: 3;
+      overflow: hidden;
+      padding-top: 2rem;
+    }
+
+    .footer__wordmark {
+      font-size: clamp(4.5rem, 18.5vw, 17.5rem);
+      font-weight: 600;
+      letter-spacing: -0.06em;
+      line-height: 0.85;
+      text-align: center;
+      background: linear-gradient(180deg, var(--fg) 0%, #7c749e 58%, transparent 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      user-select: none;
+      padding-bottom: 0.5rem;
+    }
+
+    .footer__row {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1.4rem var(--pad) 2rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .footer__top {
+      color: var(--fg-dim);
+      transition: color 0.2s ease;
+    }
+
+    .footer__top:hover {
+      color: var(--fg);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 500;
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      background: var(--surface-strong);
+      border: 1px solid var(--accent);
+      backdrop-filter: blur(14px);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--fg);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .nav {
+        grid-template-columns: 1fr auto;
+      }
+
+      .nav__links {
+        display: none;
+        position: fixed;
+        top: 76px;
+        left: var(--pad);
+        right: var(--pad);
+        z-index: 150;
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 20px;
+        padding: 0.75rem;
+        background: rgba(11, 11, 16, 0.96);
+        border: 1px solid var(--line-strong);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      }
+
+      .nav__links.is-open {
+        display: flex;
+      }
+
+      .nav:has(.nav__links.is-open) {
+        transform: none !important;
+      }
+
+      .nav__burger {
+        display: inline-flex;
+      }
+
+      .nav__clock {
+        display: none;
+      }
+
+      .hero__bottom {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .hero__meta {
+        text-align: left;
+      }
+
+      .about__grid,
+      .toolkit__grid,
+      .exp__layout,
+      .card {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        position: relative;
+        top: auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .about__meta,
+      .stats-row,
+      .exp-metrics,
+      .contact__strip {
+        grid-template-columns: 1fr;
+      }
+
+      .contact__cell {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .contact__cell:last-child {
+        border-bottom: none;
+      }
+
+      .skill-group {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+      }
+
+      .ach__row-top {
+        grid-template-columns: 40px 1fr;
+        gap: 0.45rem 0.85rem;
+      }
+
+      .ach__org,
+      .ach__tag {
+        grid-column: 2;
+      }
+
+      .ach__detail {
+        padding-left: calc(40px + 0.85rem);
+      }
+
+      .timeline__right {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marquee-track, .grain, .pulse-dot { animation: none; }
+      .split-reveal__inner { animation: none; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed 3D Orb + Vignette + Film Grain Backdrop -->
+  <div class="scene-wrap" aria-hidden="true">
+    <div class="scene-fallback"></div>
+    <canvas id="orbCanvas"></canvas>
+    <canvas id="ringCanvas"></canvas>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-ring__label" id="cursorLabel">OPEN ↗</span>
+  </div>
+
+  <!-- Fixed 3-Column Pill Navbar -->
+  <header class="nav" id="navbar">
+    <a href="#top" class="nav__brand">
+      <span class="nav__mark" aria-hidden="true"></span>
+      <span>Bhagavan Muthineni</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#about" data-roll>About</a>
+      <a href="#skills" data-roll>Skills</a>
+      <a href="#experience" data-roll>Experience</a>
+      <a href="#projects" data-roll>Projects</a>
+      <a href="#education" data-roll>Education</a>
+      <a href="#contact" data-roll>Contact</a>
+    </nav>
+
+    <div class="nav__right">
+      <div class="nav__clock">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="istClock">WGL --:-- IST</span>
+      </div>
+      <a href="#contact" class="nav__cta">Let’s talk</a>
+      <button class="nav__burger" id="navBurger" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero wrap" data-orb="hero">
+      <div class="hero__eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>JAVA FULL STACK DEVELOPER</span>
+      </div>
+
+      <div class="hero__center">
+        <h1 class="hero__title">
+          <span class="split-reveal"><span class="split-reveal__inner" style="--d: 40ms">Bhagavan</span></span>
+          <div class="hero__row2">
+            <span class="split-reveal"><span class="split-reveal__inner hero__serif-name" style="--d: 140ms">Muthineni</span></span>
+            <div class="hero__role-tag">
+              B.TECH INFORMATION TECHNOLOGY<br />
+              SPRING BOOT &amp; REACT.JS ENGINEER
+            </div>
+          </div>
+        </h1>
+      </div>
+
+      <div>
+        <div class="hero__divider"></div>
+        <div class="hero__bottom">
+          <p class="hero__lede">
+            Building <em>secure, AI-powered</em> full-stack applications with Java, Spring Boot, React.js &amp; MySQL.
+          </p>
+
+          <div class="hero__ctas">
+            <a href="#projects" class="btn btn--primary">
+              <span>View Projects</span>
+              <span class="btn__icon" aria-hidden="true">↓</span>
+            </a>
+            <button type="button" class="btn btn--ghost" id="resumeBtn">
+              <span>Download Resume</span>
+              <span class="btn__icon" aria-hidden="true">↗</span>
+            </button>
+            <a href="#contact" class="btn btn--ghost">
+              <span>Contact</span>
+              <span class="btn__icon" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="hero__meta">
+            <div>JAVA · SPRING BOOT · REACT · MYSQL</div>
+            <div>WARANGAL, TELANGANA</div>
+            <a href="#about" class="hero__scroll">SCROLL TO EXPLORE</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (01) ABOUT -->
+    <section id="about" class="wrap" data-orb="about">
+      <div class="section-head">
+        <div class="section-head__meta">
+          <span class="section-head__num">(01)</span>
+          <span class="section-head__rule"></span>
+          <span>ABOUT</span>
+        </div>
+      </div>
+
+      <div class="about__grid">
+        <div>
+          <span class="about__aside-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            BM · WARANGAL, TELANGANA
+          </span>
+        </div>
+
+        <div>
+          <p class="about__text scroll-words" id="aboutWords">
+            Final-year B.Tech Information Technology student and Software Engineer building production-ready web applications with Java, Spring Boot, React.js, and MySQL, with a strong foundation in Data Structures &amp; Algorithms, OOPs, and Relational Databases/SQL. Designed and contributed to full-stack projects following structured SDLC practices, clean implementation, and Agile collaboration.
+          </p>
+
+          <div class="about__meta">
+            <div>
+              <div class="about__meta-label">DEGREE</div>
+              <div class="about__meta-val">B.Tech IT · KITS Warangal (CGPA 9.13)</div>
+            </div>
+            <div>
+              <div class="about__meta-label">FOCUS</div>
+              <div class="about__meta-val">Java · Spring Boot · React.js · AI Systems</div>
+            </div>
+            <div>
+              <div class="about__meta-label">APPROACH</div>
+              <div class="about__meta-val">Clean SDLC, DSA problem-solving &amp; security</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-label-wrap">
+        <span class="marquee-label">CORE STACK &amp; INTERESTS</span>
+      </div>
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="marquee-item">Java</span><span class="marquee-star">✦</span>
+          <span class="marquee-item is-serif">Spring Boot</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">React.js</span><span class="marquee-star">✦</span>
+          <span class="marquee-item is-serif">Spring Security</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">JWT Authentication</span><span class="marquee-star">✦</span>
+          <span class="marquee-item is-serif">MySQL &amp; SQL</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">Hibernate / JPA</span><span class="marquee-star">✦</span>
+          <span class="marquee-item is-serif">Data Structures &amp; Algorithms</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">Java</span><span class="marquee-star">✦</span>
+          <span class="marquee-item is-serif">Spring Boot</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">React.js</span><span class="marquee-star">✦</span>
+          <span class="marquee-item is-serif">Spring Security</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">JWT Authentication</span><span class="marquee-star">✦</span>
+          <span class="marquee-item is-serif">MySQL &amp; SQL</span><span class="marquee-star">✦</span>
+          <span class="marquee-item">Hibernate / JPA</span><span class="marquee-star">✦</span>
+          <span class="marquee-item is-serif">Data Structures &amp; Algorithms</span><span class="marquee-star">✦</span>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat__num" data-count="400" data-suffix="+">400<span class="stat__plus">+</span></div>
+          <div class="stat__label">LeetCode problems solved (DSA, SQL &amp; Java)</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num" data-count="9.13" data-decimals="2">9.13</div>
+          <div class="stat__label">B.Tech IT CGPA at KITS Warangal</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num" data-count="3">3</div>
+          <div class="stat__label">Full-stack web applications deployed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (02) SKILLS / TOOLKIT -->
+    <section id="skills" class="wrap" data-orb="toolkit">
+      <div class="section-head">
+        <div class="section-head__meta">
+          <span class="section-head__num">(02)</span>
+          <span class="section-head__rule"></span>
+          <span>TOOLKIT</span>
+        </div>
+        <h2 class="section-head__title">Tools I think &amp; <em>build with</em></h2>
+      </div>
+
+      <div class="toolkit__grid">
+        <div class="cloud-stage" id="tagCloud" aria-hidden="true">
+          <div class="cloud-core"></div>
+        </div>
+
+        <div class="skill-groups">
+          <div class="skill-group">
+            <div class="skill-group__head"><span class="skill-group__num">01</span> Languages</div>
+            <ul class="skill-group__items">
+              <li>Java</li><li>Python</li><li>C</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group__head"><span class="skill-group__num">02</span> Backend</div>
+            <ul class="skill-group__items">
+              <li>Spring Boot</li><li>Spring Security</li><li>JWT Authentication</li><li>REST APIs</li><li>Hibernate/JPA</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group__head"><span class="skill-group__num">03</span> Frontend</div>
+            <ul class="skill-group__items">
+              <li>React.js</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group__head"><span class="skill-group__num">04</span> Database</div>
+            <ul class="skill-group__items">
+              <li>MySQL</li><li>SQL</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group__head"><span class="skill-group__num">05</span> Tools &amp; Platforms</div>
+            <ul class="skill-group__items">
+              <li>Git</li><li>GitHub</li><li>Maven</li><li>Vite</li><li>Postman</li><li>Vercel</li><li>Render</li><li>Jmeter</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group__head"><span class="skill-group__num">06</span> Core CS</div>
+            <ul class="skill-group__items">
+              <li>DSA</li><li>OOPs</li><li>DBMS</li><li>OS</li><li>CN</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (03) EXPERIENCE -->
+    <section id="experience" class="wrap" data-orb="experience">
+      <div class="section-head">
+        <div class="section-head__meta">
+          <span class="section-head__num">(03)</span>
+          <span class="section-head__rule"></span>
+          <span>EXPERIENCE</span>
+        </div>
+        <h2 class="section-head__title">Where I’ve put it <em>to work</em></h2>
+      </div>
+
+      <div class="exp__layout">
+        <article class="exp-card">
+          <div class="exp-card__head">
+            <div>
+              <h3 class="exp-card__company">Black Bucks Education</h3>
+              <p class="exp-card__role">Java Full Stack Development Intern</p>
+              <p class="exp-card__loc">Hyderabad, Telangana</p>
+            </div>
+            <span class="exp-card__date">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              MAY 2026 — JUL 2026
+            </span>
+          </div>
+
+          <div class="exp-card__rule"></div>
+
+          <div class="exp-metrics">
+            <div>
+              <div class="exp-metric__val">50<span>+</span></div>
+              <div class="exp-metric__desc">Test users on AI-powered Discussion Forum System</div>
+            </div>
+            <div>
+              <div class="exp-metric__val">80<span>%</span></div>
+              <div class="exp-metric__desc">Reduction in toxic content detection time using AI filtering</div>
+            </div>
+          </div>
+
+          <div class="exp-card__rule"></div>
+
+          <ul class="exp-bullets">
+            <li>Developed a full-stack AI-powered discussion platform using React.js, Spring Boot, and MySQL with scalable RESTful APIs.</li>
+            <li>Implemented AI-based toxicity filtering, duplicate question detection, and AI-powered discussion summarization to improve content quality and user engagement.</li>
+            <li>Developed an AI-powered Discussion Forum System used by 50+ test users, reducing toxic content detection time by 80% using AI-based filtering.</li>
+            <li>Integrated JWT-based authentication, Spring Security, and Ghost Mode to ensure secure access, anonymous participation, and a seamless user experience.</li>
+          </ul>
+
+          <a href="https://dfs-frontend-five.vercel.app/" target="_blank" rel="noopener noreferrer" class="exp-link">
+            LIVE PLATFORM · DFS-FRONTEND-FIVE.VERCEL.APP ↗
+          </a>
+        </article>
+
+        <div></div>
+      </div>
+    </section>
+
+    <!-- (04) SELECTED WORK / PROJECTS -->
+    <section id="projects" class="wrap" data-orb="work">
+      <div class="section-head">
+        <div class="section-head__meta">
+          <span class="section-head__num">(04)</span>
+          <span class="section-head__rule"></span>
+          <span>SELECTED WORK</span>
+        </div>
+        <h2 class="section-head__title">Featured <em>projects</em></h2>
+        <p class="work__intro">
+          Full-stack web applications built with Java, Spring Boot, React.js, and MySQL — engineered with secure authentication, AI workflows, and real deployments.
+        </p>
+      </div>
+
+      <div class="projects-stack">
+        <!-- Project 01 -->
+        <article class="card tilt-card" style="--hue: #8f7bff; --stack: 0;">
+          <div class="tilt__glare"></div>
+          <div class="card__left">
+            <div>
+              <div class="card__meta">
+                <span class="card__idx">01</span>
+                <span class="card__cat">BLACK BUCKS INTERNSHIP · MAY – JUL 2026</span>
+              </div>
+              <h3 class="card__title">AI-Powered Discussion Forum</h3>
+              <p class="card__sub">Moderated, anonymous-capable AI forum</p>
+              <p class="card__desc">
+                Full-stack AI-powered discussion platform built with React.js, Spring Boot, and MySQL with scalable RESTful APIs, automated moderation, and Ghost Mode.
+              </p>
+              <ul class="card__bullets">
+                <li>AI-based toxicity filtering, duplicate question detection &amp; discussion summarization</li>
+                <li>JWT-based authentication, Spring Security &amp; Ghost Mode anonymous participation</li>
+              </ul>
+              <div class="card__metrics">
+                <div>
+                  <div class="card__metric-val">50+</div>
+                  <div class="card__metric-lbl">test users</div>
+                </div>
+                <div>
+                  <div class="card__metric-val">80%</div>
+                  <div class="card__metric-lbl">faster toxicity detection</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card__foot">
+              <div class="card__stack">
+                <span>React.js</span><span>Spring Boot</span><span>MySQL</span><span>Spring Security</span><span>JWT</span>
+              </div>
+              <a href="https://dfs-frontend-five.vercel.app/" target="_blank" rel="noopener noreferrer" class="card__action">
+                <span>Live App</span>
+                <span class="card__action-circle" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <a href="https://dfs-frontend-five.vercel.app/" target="_blank" rel="noopener noreferrer" class="card__visual-link" data-cursor="open">
+            <div class="vis-top">
+              <span>forum.moderate(stream)</span>
+              <span class="vis-status">live</span>
+            </div>
+            <div class="vis-body">
+              <div class="vis-nodes">
+                <div class="vis-node">JWT Auth</div>
+                <div class="vis-node is-hi">Toxicity Filter</div>
+                <div class="vis-node">Dup Check</div>
+                <div class="vis-node is-hi">AI Summary</div>
+              </div>
+              <div class="vis-rows">
+                <div class="vis-row">
+                  <span>ACCESS · SPRING SECURITY</span>
+                  <span class="vis-badge">GHOST MODE</span>
+                </div>
+                <div class="vis-row">
+                  <span>MODERATION PIPELINE</span>
+                  <span class="vis-badge">-80% DETECTION TIME</span>
+                </div>
+                <div class="vis-row">
+                  <span>TEST COHORT</span>
+                  <span class="vis-badge">50+ USERS</span>
+                </div>
+              </div>
+            </div>
+            <div class="vis-foot">
+              <span>RESTFUL APIS · MYSQL</span>
+              <span>DFS-FRONTEND-FIVE.VERCEL.APP</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="card tilt-card" style="--hue: #5fe0a8; --stack: 1;">
+          <div class="tilt__glare"></div>
+          <div class="card__left">
+            <div>
+              <div class="card__meta">
+                <span class="card__idx">02</span>
+                <span class="card__cat">FULL-STACK AI PLATFORM · AUGUST 2026</span>
+              </div>
+              <h3 class="card__title">AI-Powered Travel Application</h3>
+              <p class="card__sub">Personalized itinerary &amp; event engine</p>
+              <p class="card__desc">
+                Architected a full-stack AI-powered travel planning platform using React.js, Spring Boot, and MySQL with JWT authentication and Spring Security.
+              </p>
+              <ul class="card__bullets">
+                <li>Cosine similarity content matching for AI-driven itinerary generation &amp; local events</li>
+                <li>Google Maps API, real-time weather, food discovery, third-party booking &amp; notifications</li>
+              </ul>
+              <div class="card__metrics">
+                <div>
+                  <div class="card__metric-val">100+</div>
+                  <div class="card__metric-lbl">users managed</div>
+                </div>
+                <div>
+                  <div class="card__metric-val">70%</div>
+                  <div class="card__metric-lbl">recommendation relevance gain</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card__foot">
+              <div class="card__stack">
+                <span>React.js</span><span>Spring Boot</span><span>MySQL</span><span>JWT</span><span>Google Maps API</span>
+              </div>
+              <a href="https://travel-front-jade.vercel.app/" target="_blank" rel="noopener noreferrer" class="card__action">
+                <span>Live App</span>
+                <span class="card__action-circle" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <a href="https://travel-front-jade.vercel.app/" target="_blank" rel="noopener noreferrer" class="card__visual-link" data-cursor="open">
+            <div class="vis-top">
+              <span>itinerary.recommend(trip)</span>
+              <span class="vis-status">cosine match</span>
+            </div>
+            <div class="vis-body">
+              <div class="vis-bar-wrap">
+                <div class="vis-row">
+                  <span>COSINE SIMILARITY ENGINE</span>
+                  <span class="vis-badge">+70% RELEVANCE</span>
+                </div>
+                <div class="vis-bar-track"><div class="vis-bar-fill" style="width: 78%;"></div></div>
+              </div>
+              <div class="vis-rows">
+                <div class="vis-row">
+                  <span>GOOGLE MAPS &amp; WEATHER</span>
+                  <span class="vis-badge">REAL-TIME</span>
+                </div>
+                <div class="vis-row">
+                  <span>FOOD · BOOKING · ALERTS</span>
+                  <span class="vis-badge">100+ USERS</span>
+                </div>
+              </div>
+            </div>
+            <div class="vis-foot">
+              <span>SPRING SECURITY · JWT</span>
+              <span>TRAVEL-FRONT-JADE.VERCEL.APP</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="card tilt-card" style="--hue: #ff8f6b; --stack: 2;">
+          <div class="tilt__glare"></div>
+          <div class="card__left">
+            <div>
+              <div class="card__meta">
+                <span class="card__idx">03</span>
+                <span class="card__cat">HIRING INTELLIGENCE · JAN 2026</span>
+              </div>
+              <h3 class="card__title">Smart Hire</h3>
+              <p class="card__sub">Real-time interview &amp; hiring platform</p>
+              <p class="card__desc">
+                Full-stack hiring management system using React.js, Spring Boot, and MySQL with secure JWT authentication, role-based authorization, and complete CRUD functionality.
+              </p>
+              <ul class="card__bullets">
+                <li>Recruiter and candidate dashboards for job management &amp; application tracking</li>
+                <li>Interview scheduling, hiring analytics &amp; Hibernate/JPA persistence via REST APIs</li>
+              </ul>
+              <div class="card__metrics">
+                <div>
+                  <div class="card__metric-val">RBAC</div>
+                  <div class="card__metric-lbl">JWT &amp; Spring Security</div>
+                </div>
+                <div>
+                  <div class="card__metric-val">CRUD</div>
+                  <div class="card__metric-lbl">Recruiter &amp; Candidate flows</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card__foot">
+              <div class="card__stack">
+                <span>React.js</span><span>Spring Boot</span><span>Hibernate/JPA</span><span>Spring Security</span><span>MySQL</span>
+              </div>
+              <a href="https://smart-hire-mu.vercel.app/login" target="_blank" rel="noopener noreferrer" class="card__action">
+                <span>Live App</span>
+                <span class="card__action-circle" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <a href="https://smart-hire-mu.vercel.app/login" target="_blank" rel="noopener noreferrer" class="card__visual-link" data-cursor="open">
+            <div class="vis-top">
+              <span>smarthire.pipeline(role)</span>
+              <span class="vis-status">rbac active</span>
+            </div>
+            <div class="vis-body">
+              <div class="vis-nodes">
+                <div class="vis-node is-hi">Jobs CRUD</div>
+                <div class="vis-node">Tracking</div>
+                <div class="vis-node is-hi">Interviews</div>
+                <div class="vis-node">Analytics</div>
+              </div>
+              <div class="vis-rows">
+                <div class="vis-row">
+                  <span>RECRUITER DASHBOARD</span>
+                  <span class="vis-badge">AUTHORIZED</span>
+                </div>
+                <div class="vis-row">
+                  <span>CANDIDATE DASHBOARD</span>
+                  <span class="vis-badge">SCHEDULED</span>
+                </div>
+                <div class="vis-row">
+                  <span>ORM LAYER</span>
+                  <span class="vis-badge">HIBERNATE / JPA</span>
+                </div>
+              </div>
+            </div>
+            <div class="vis-foot">
+              <span>RESTFUL APIS · MYSQL</span>
+              <span>SMART-HIRE-MU.VERCEL.APP</span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- (05) EDUCATION & CERTIFICATIONS -->
+    <section id="education" class="wrap" data-orb="education">
+      <div class="section-head">
+        <div class="section-head__meta">
+          <span class="section-head__num">(05)</span>
+          <span class="section-head__rule"></span>
+          <span>EDUCATION &amp; CREDENTIALS</span>
+        </div>
+        <h2 class="section-head__title">Foundations &amp; <em>certifications</em></h2>
+      </div>
+
+      <div class="subhead">
+        <span class="subhead__num">05.1</span>
+        <span>Education</span>
+      </div>
+      <ol class="timeline">
+        <li class="timeline__item">
+          <div>
+            <h3 class="timeline__school">Kakatiya Institute of Technology and Science, Warangal</h3>
+            <p class="timeline__deg">Bachelor of Technology in Information Technology</p>
+          </div>
+          <div class="timeline__right">
+            <div class="timeline__score">CGPA 9.13</div>
+            <div class="timeline__years">2023 — 2027</div>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <div>
+            <h3 class="timeline__school">Narayana Junior College, Hyderabad</h3>
+            <p class="timeline__deg">Intermediate (MPC)</p>
+          </div>
+          <div class="timeline__right">
+            <div class="timeline__score">95.4%</div>
+            <div class="timeline__years">2021 — 2023</div>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <div>
+            <h3 class="timeline__school">Ekashila Techno School, Hanamkonda</h3>
+            <p class="timeline__deg">CBSE</p>
+          </div>
+          <div class="timeline__right">
+            <div class="timeline__score">82.4%</div>
+            <div class="timeline__years">2020 — 2021</div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="subhead">
+        <span class="subhead__num">05.2</span>
+        <span>Achievements &amp; Certifications</span>
+      </div>
+      <ul class="ach__list">
+        <li class="ach__row">
+          <div class="ach__row-top">
+            <span class="ach__idx">01</span>
+            <span class="ach__title">400+ LeetCode Problems</span>
+            <span class="ach__org">DSA · SQL · Java</span>
+            <span class="ach__tag">PROBLEM SOLVING</span>
+          </div>
+          <p class="ach__detail">Solved 400+ coding problems on LeetCode covering Data Structures &amp; Algorithms, SQL, and Java.</p>
+        </li>
+        <li class="ach__row">
+          <div class="ach__row-top">
+            <span class="ach__idx">02</span>
+            <span class="ach__title">Oracle Java Foundations</span>
+            <span class="ach__org">Oracle</span>
+            <span class="ach__tag">CERTIFICATION</span>
+          </div>
+          <p class="ach__detail">Oracle Java Foundations Certification validating core Java syntax, object-oriented programming, and platform fundamentals.</p>
+        </li>
+        <li class="ach__row">
+          <div class="ach__row-top">
+            <span class="ach__idx">03</span>
+            <span class="ach__title">Microsoft Azure Fundamentals (AZ-900)</span>
+            <span class="ach__org">Microsoft</span>
+            <span class="ach__tag">CERTIFICATION</span>
+          </div>
+          <p class="ach__detail">Microsoft Certified: Azure Fundamentals (AZ-900) covering cloud concepts, core Azure services, security, and governance.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- (06) CONTACT -->
+    <section id="contact" class="wrap contact" data-orb="contact">
+      <div class="section-head">
+        <div class="section-head__meta" style="justify-content: center;">
+          <span class="section-head__num">(06)</span>
+          <span class="section-head__rule"></span>
+          <span>CONTACT</span>
+        </div>
+      </div>
+
+      <h2 class="contact__title">Let’s build software you can <em>trust.</em></h2>
+      <p class="contact__sub">
+        Open to Java Full Stack Developer opportunities, internships, and impactful software engineering teams.
+      </p>
+
+      <div class="contact__actions">
+        <a href="mailto:muthinenibhagavan@gmail.com" class="contact__email">
+          <span>muthinenibhagavan@gmail.com</span>
+          <span class="contact__email-icon" aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="contact__copy" id="copyEmailBtn">COPY EMAIL</button>
+      </div>
+
+      <div class="contact__strip">
+        <a href="https://github.com/bhagavan2228" target="_blank" rel="noopener noreferrer" class="contact__cell">
+          <div class="contact__cell-label">GITHUB</div>
+          <div class="contact__cell-val">@bhagavan2228</div>
+          <span class="contact__cell-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="tel:+916309089341" class="contact__cell">
+          <div class="contact__cell-label">PHONE</div>
+          <div class="contact__cell-val">+91-6309089341</div>
+          <span class="contact__cell-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="mailto:muthinenibhagavan@gmail.com" class="contact__cell">
+          <div class="contact__cell-label">EMAIL</div>
+          <div class="contact__cell-val">Say hello</div>
+          <span class="contact__cell-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__wordmark" aria-hidden="true">Bhagavan</div>
+    <div class="footer__row">
+      <span>&copy; 2026 BHAGAVAN MUTHINENI</span>
+      <span id="footerClock">WARANGAL, TELANGANA · --:-- IST</span>
+      <a href="#top" class="footer__top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Toast helper
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      // 2. Live IST Clock (Warangal, Telangana)
+      const istClock = document.getElementById('istClock');
+      const footerClock = document.getElementById('footerClock');
+      function updateClock() {
+        try {
+          const now = new Date();
+          const fmt = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(now);
+          istClock.textContent = `WGL ${fmt} IST`;
+          footerClock.textContent = `WARANGAL, TELANGANA · ${fmt} IST`;
+        } catch {
+          istClock.textContent = 'WGL IST';
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      // 3. Rolling character links in navbar
+      document.querySelectorAll('[data-roll]').forEach((el) => {
+        const text = el.textContent.trim();
+        el.setAttribute('aria-label', text);
+        el.innerHTML = '';
+        const span = document.createElement('span');
+        span.className = 'roll';
+        span.setAttribute('aria-hidden', 'true');
+        [...text].forEach((ch, idx) => {
+          const c = document.createElement('span');
+          c.className = 'roll__char';
+          c.style.setProperty('--i', idx);
+          c.dataset.c = ch === ' ' ? '\u00A0' : ch;
+          c.textContent = ch === ' ' ? '\u00A0' : ch;
+          span.appendChild(c);
+        });
+        el.appendChild(span);
+      });
+
+      // 4. Navbar scroll hide/show + mobile burger
+      const navbar = document.getElementById('navbar');
+      const navBurger = document.getElementById('navBurger');
+      const navLinks = document.getElementById('navLinks');
+      let lastY = window.scrollY;
+
+      navBurger.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('is-open');
+        navBurger.setAttribute('aria-expanded', String(open));
+      });
+      navLinks.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => {
+          navLinks.classList.remove('is-open');
+          navBurger.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        navbar.classList.toggle('nav--scrolled', y > 24);
+        if (y > 140 && y > lastY + 8) {
+          navbar.classList.add('nav--hidden');
+        } else if (y < lastY - 6 || y < 80) {
+          navbar.classList.remove('nav--hidden');
+        }
+        lastY = y;
+      }, { passive: true });
+
+      // 5. Scroll-progress word reveal in About
+      const aboutWords = document.getElementById('aboutWords');
+      if (aboutWords) {
+        const words = aboutWords.textContent.trim().split(/\s+/);
+        aboutWords.innerHTML = words.map((w) => `<span class="w">${w}</span>`).join(' ');
+        const wordEls = aboutWords.querySelectorAll('.w');
+        function lightWords() {
+          const rect = aboutWords.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const progress = Math.min(1, Math.max(0, (vh * 0.82 - rect.top) / (rect.height + vh * 0.35)));
+          const litCount = Math.floor(progress * wordEls.length);
+          wordEls.forEach((el, idx) => {
+            el.classList.toggle('lit', reducedMotion || idx <= litCount);
+          });
+        }
+        lightWords();
+        window.addEventListener('scroll', lightWords, { passive: true });
+      }
+
+      // 6. Count-up stats on scroll
+      document.querySelectorAll('.stat__num[data-count]').forEach((el) => {
+        const target = parseFloat(el.dataset.count);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const suffix = el.dataset.suffix || '';
+        if (reducedMotion) return;
+
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            obs.unobserve(el);
+            const start = performance.now();
+            const dur = 1100;
+            function step(now) {
+              const t = Math.min(1, (now - start) / dur);
+              const eased = 1 - Math.pow(1 - t, 3);
+              const val = (target * eased).toFixed(decimals);
+              el.innerHTML = suffix ? `${val}<span class="stat__plus">${suffix}</span>` : val;
+              if (t < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+          });
+        }, { threshold: 0.4 });
+        obs.observe(el);
+      });
+
+      // 7. 3D Rotating Spherical Tag Cloud
+      const cloudEl = document.getElementById('tagCloud');
+      const cloudSkills = [
+        'Java', 'Spring Boot', 'React.js', 'MySQL', 'Spring Security',
+        'JWT', 'REST APIs', 'Hibernate/JPA', 'Python', 'C',
+        'JavaScript', 'HTML5', 'CSS3', 'SQL', 'DSA',
+        'OOPs', 'DBMS', 'OS', 'CN', 'Git',
+        'GitHub', 'Maven', 'Vite', 'Postman', 'Vercel', 'Render', 'Jmeter'
+      ];
+      if (cloudEl) {
+        const radius = Math.min(175, Math.max(125, cloudEl.clientWidth * 0.34));
+        const items = cloudSkills.map((label, i) => {
+          const phi = Math.acos(-1 + (2 * i + 1) / cloudSkills.length);
+          const theta = Math.sqrt(cloudSkills.length * Math.PI) * phi;
+          const node = document.createElement('span');
+          node.className = 'cloud-tag';
+          node.textContent = label;
+          cloudEl.appendChild(node);
+          return {
+            node,
+            x: Math.cos(theta) * Math.sin(phi) * radius,
+            y: Math.sin(theta) * Math.sin(phi) * radius,
+            z: Math.cos(phi) * radius
+          };
+        });
+
+        let ax = 0.0032;
+        let ay = 0.0052;
+        cloudEl.addEventListener('mousemove', (e) => {
+          const r = cloudEl.getBoundingClientRect();
+          ay = ((e.clientX - r.left) / r.width - 0.5) * 0.018;
+          ax = -((e.clientY - r.top) / r.height - 0.5) * 0.014;
+        });
+        cloudEl.addEventListener('mouseleave', () => {
+          ax = 0.0032;
+          ay = 0.0052;
+        });
+
+        function spinCloud() {
+          const sinX = Math.sin(ax), cosX = Math.cos(ax);
+          const sinY = Math.sin(ay), cosY = Math.cos(ay);
+          for (const it of items) {
+            const y1 = it.y * cosX - it.z * sinX;
+            const z1 = it.y * sinX + it.z * cosX;
+            const x2 = it.x * cosY + z1 * sinY;
+            const z2 = -it.x * sinY + z1 * cosY;
+            it.x = x2; it.y = y1; it.z = z2;
+
+            const depth = (z2 + radius) / (2 * radius);
+            const scale = 0.72 + depth * 0.42;
+            const alpha = 0.25 + depth * 0.75;
+            it.node.style.transform = `translate3d(${it.x}px, ${it.y}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+            it.node.style.opacity = alpha.toFixed(3);
+            it.node.style.zIndex = String(Math.round(depth * 20));
+          }
+          if (!reducedMotion) requestAnimationFrame(spinCloud);
+        }
+        spinCloud();
+      }
+
+      // 8. 3D Tilt + Glare on Project Cards
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        if (reducedMotion) return;
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+          card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+          const rx = (0.5 - py) * 3.5;
+          const ry = (px - 0.5) * 3.5;
+          card.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+
+      // 9. Custom Cursor (fine pointer only)
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (isFinePointer && !reducedMotion) {
+        document.documentElement.classList.add('has-cursor');
+        const dot = document.getElementById('cursorDot');
+        const ring = document.getElementById('cursorRing');
+        let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+        let rx = mx, ry = my;
+
+        window.addEventListener('mousemove', (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+          dot.style.left = mx + 'px';
+          dot.style.top = my + 'px';
+        }, { passive: true });
+
+        function followCursor() {
+          rx += (mx - rx) * 0.16;
+          ry += (my - ry) * 0.16;
+          ring.style.left = rx + 'px';
+          ring.style.top = ry + 'px';
+          requestAnimationFrame(followCursor);
+        }
+        followCursor();
+
+        document.querySelectorAll('a, button').forEach((el) => {
+          const isOpen = el.dataset.cursor === 'open';
+          el.addEventListener('mouseenter', () => {
+            ring.classList.toggle('is-open', isOpen);
+            ring.classList.toggle('is-hover', !isOpen);
+          });
+          el.addEventListener('mouseleave', () => {
+            ring.classList.remove('is-open', 'is-hover');
+          });
+        });
+      }
+
+      // 10. Liquid-Chrome 3D Raymarched Orb (WebGL) + Orbital Rings (2D)
+      const orbCanvas = document.getElementById('orbCanvas');
+      const ringCanvas = document.getElementById('ringCanvas');
+      if (orbCanvas && ringCanvas) {
+        const rctx = ringCanvas.getContext('2d');
+        let w = 0, h = 0, dpr = 1;
+
+        const gl = orbCanvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
+        let prog = null, uResLoc = null, uOrbLoc = null, uTimeLoc = null;
+
+        if (gl) {
+          const vsSrc = `
+            attribute vec2 aPos;
+            void main() {
+              gl_Position = vec4(aPos, 0.0, 1.0);
+            }
+          `;
+          const fsSrc = `
+            precision highp float;
+            uniform vec2 uRes;
+            uniform vec3 uOrb;
+            uniform float uTime;
+
+            float mapBlob(vec3 q) {
+              float t = uTime * 0.65;
+              float n1 = sin(q.x * 2.5 + t) * cos(q.y * 2.2 - t * 0.85) * sin(q.z * 2.1 + t * 0.6);
+              float n2 = sin(q.y * 3.3 - q.z * 2.6 + t * 0.9) * 0.55;
+              float n3 = cos(q.z * 3.7 + q.x * 2.8 - t * 0.7) * 0.45;
+              float d = length(q) - 0.94;
+              return d + 0.095 * n1 + 0.065 * n2 + 0.045 * n3;
+            }
+
+            vec3 calcNormal(vec3 p) {
+              vec2 e = vec2(0.0025, -0.0025);
+              return normalize(
+                e.xyy * mapBlob(p + e.xyy) +
+                e.yyx * mapBlob(p + e.yyx) +
+                e.yxy * mapBlob(p + e.yxy) +
+                e.xxx * mapBlob(p + e.xxx)
+              );
+            }
+
+            vec3 studioChromeEnv(vec3 R, vec3 N) {
+              // Deep obsidian mirror-black base
+              vec3 col = vec3(0.012, 0.012, 0.020);
+
+              // Curl warp on reflection vector for liquid-metal softbox bands
+              vec3 rw = normalize(R + 0.28 * sin(R.yzx * 3.2 + N * 1.4));
+
+              // Top / upper-right crisp bright white softbox loop
+              float w1 = smoothstep(0.32, 0.52, dot(rw, normalize(vec3(0.18, 0.78, 0.55))));
+              float w2 = smoothstep(0.56, 0.72, dot(rw, normalize(vec3(0.55, 0.62, 0.35))));
+              float whiteMask = clamp(w1 + w2 * 0.8, 0.0, 1.0);
+              col = mix(col, vec3(0.97, 0.96, 0.98), whiteMask);
+
+              // Left luminous lavender-violet reflection lobe
+              float lavDot = dot(rw, normalize(vec3(-0.84, 0.06, 0.48)));
+              float lavSoft = smoothstep(0.14, 0.46, lavDot);
+              float lavCore = smoothstep(0.36, 0.56, lavDot);
+              col = mix(col, vec3(0.45, 0.34, 0.98), lavSoft * 0.85);
+              col = mix(col, vec3(0.83, 0.74, 1.00), lavCore);
+
+              // Bottom electric cyan-ice reflection lobe
+              float cyanDot = dot(rw, normalize(vec3(0.12, -0.78, 0.56)));
+              float cyanSoft = smoothstep(0.18, 0.46, cyanDot);
+              float cyanCore = smoothstep(0.38, 0.58, cyanDot);
+              col = mix(col, vec3(0.08, 0.46, 0.74), cyanSoft * 0.88);
+              col = mix(col, vec3(0.62, 0.93, 1.00), cyanCore);
+
+              // Right warm peach-coral reflection lobe
+              float peachDot = dot(rw, normalize(vec3(0.86, -0.10, 0.42)));
+              float peachSoft = smoothstep(0.16, 0.44, peachDot);
+              float peachCore = smoothstep(0.34, 0.54, peachDot);
+              col = mix(col, vec3(0.78, 0.36, 0.22), peachSoft * 0.85);
+              col = mix(col, vec3(1.00, 0.78, 0.64), peachCore);
+
+              // Sharp studio specular hotspot
+              float spec = pow(max(dot(R, normalize(vec3(0.42, 0.72, 0.55))), 0.0), 36.0);
+              col += vec3(0.95, 0.95, 1.0) * spec * 0.55;
+
+              return col;
+            }
+
+            void main() {
+              vec2 orbPx = vec2(uOrb.x * uRes.x, (1.0 - uOrb.y) * uRes.y);
+              vec2 p = (gl_FragCoord.xy - orbPx) / max(uOrb.z, 1.0);
+              float r2 = dot(p, p);
+              if (r2 > 2.25) {
+                gl_FragColor = vec4(0.0);
+                return;
+              }
+
+              vec3 ro = vec3(0.0, 0.0, 3.15);
+              vec3 rd = normalize(vec3(p * 1.06, -2.05));
+
+              float t = 1.4;
+              bool hit = false;
+              float d = 0.0;
+              for (int i = 0; i < 48; i++) {
+                vec3 pos = ro + rd * t;
+                d = mapBlob(pos);
+                if (d < 0.0022) {
+                  hit = true;
+                  break;
+                }
+                t += d * 0.72;
+                if (t > 4.6) break;
+              }
+
+              if (!hit) {
+                gl_FragColor = vec4(0.0);
+                return;
+              }
+
+              vec3 pos = ro + rd * t;
+              vec3 N = calcNormal(pos);
+              vec3 V = -rd;
+              vec3 R = reflect(-V, N);
+
+              vec3 col = studioChromeEnv(R, N);
+
+              // Crisp Fresnel rim light
+              float fres = pow(1.0 - max(dot(N, V), 0.0), 3.1);
+              col = mix(col, vec3(0.82, 0.78, 0.98), fres * 0.78);
+
+              // Smooth anti-aliased edge
+              float edge = smoothstep(0.02, 0.24, max(dot(N, V), 0.0));
+              gl_FragColor = vec4(col, edge);
+            }
+          `;
+
+          function compile(type, src) {
+            const sh = gl.createShader(type);
+            gl.shaderSource(sh, src);
+            gl.compileShader(sh);
+            if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+            return sh;
+          }
+
+          const vs = compile(gl.VERTEX_SHADER, vsSrc);
+          const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+          if (vs && fs) {
+            prog = gl.createProgram();
+            gl.attachShader(prog, vs);
+            gl.attachShader(prog, fs);
+            gl.linkProgram(prog);
+            if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+              gl.useProgram(prog);
+              const buf = gl.createBuffer();
+              gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+              gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+              const aPos = gl.getAttribLocation(prog, 'aPos');
+              gl.enableVertexAttribArray(aPos);
+              gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+              uResLoc = gl.getUniformLocation(prog, 'uRes');
+              uOrbLoc = gl.getUniformLocation(prog, 'uOrb');
+              uTimeLoc = gl.getUniformLocation(prog, 'uTime');
+              gl.enable(gl.BLEND);
+              gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            } else {
+              prog = null;
+            }
+          }
+        }
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          orbCanvas.width = w * dpr;
+          orbCanvas.height = h * dpr;
+          ringCanvas.width = w * dpr;
+          ringCanvas.height = h * dpr;
+          rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          if (gl && prog) {
+            gl.viewport(0, 0, orbCanvas.width, orbCanvas.height);
+          }
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const stars = Array.from({ length: 48 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 0.6 + Math.random() * 1.15,
+          a: 0.14 + Math.random() * 0.34,
+          tint: Math.random() > 0.7 ? '179,164,255' : '242,240,235'
+        }));
+
+        const targets = {
+          hero: { x: 0.76, y: 0.43, r: 0.20 },
+          about: { x: 0.17, y: 0.48, r: 0.16 },
+          toolkit: { x: 0.24, y: 0.52, r: 0.14 },
+          experience: { x: 0.77, y: 0.50, r: 0.18 },
+          work: { x: 0.85, y: 0.26, r: 0.13 },
+          education: { x: 0.82, y: 0.48, r: 0.15 },
+          contact: { x: 0.50, y: 0.46, r: 0.22 }
+        };
+
+        let cur = { x: 0.76, y: 0.43, r: 0.20 };
+        let goal = targets.hero;
+        let pointerX = 0, pointerY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+          pointerX = (e.clientX / w - 0.5) * 20;
+          pointerY = (e.clientY / h - 0.5) * 20;
+        }, { passive: true });
+
+        const orbSections = document.querySelectorAll('[data-orb]');
+        const secObs = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const key = entry.target.dataset.orb;
+              if (targets[key]) goal = targets[key];
+            }
+          });
+        }, { threshold: 0.35 });
+        orbSections.forEach((s) => secObs.observe(s));
+
+        let t = 0;
+        function renderScene() {
+          cur.x += (goal.x - cur.x) * 0.045;
+          cur.y += (goal.y - cur.y) * 0.045;
+          cur.r += (goal.r - cur.r) * 0.045;
+
+          const cx = cur.x * w + pointerX;
+          const cy = cur.y * h + pointerY;
+          const baseR = Math.min(w, h) * cur.r;
+
+          if (gl && prog) {
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            gl.uniform2f(uResLoc, orbCanvas.width, orbCanvas.height);
+            gl.uniform3f(uOrbLoc, cx / w, cy / h, baseR * dpr);
+            gl.uniform1f(uTimeLoc, t);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          }
+
+          rctx.clearRect(0, 0, w, h);
+
+          // Crisp subtle starfield
+          for (const s of stars) {
+            rctx.fillStyle = `rgba(${s.tint}, ${s.a})`;
+            rctx.beginPath();
+            rctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+            rctx.fill();
+          }
+
+          // Fallback glossy orb if WebGL unavailable
+          if (!prog) {
+            rctx.save();
+            const fb = rctx.createRadialGradient(cx - baseR * 0.3, cy - baseR * 0.3, baseR * 0.06, cx, cy, baseR);
+            fb.addColorStop(0, '#f2f0eb');
+            fb.addColorStop(0.25, '#b3a4ff');
+            fb.addColorStop(0.65, '#0c0c14');
+            fb.addColorStop(1, '#07070a');
+            rctx.fillStyle = fb;
+            rctx.beginPath();
+            rctx.arc(cx, cy, baseR, 0, Math.PI * 2);
+            rctx.fill();
+            rctx.restore();
+          }
+
+          // Crisp tilted orbital rings & solid orbiting satellite dots
+          rctx.save();
+          rctx.translate(cx, cy);
+
+          // Ring 1
+          const rot1 = -0.22 + Math.sin(t * 0.18) * 0.08;
+          const rx1 = baseR * 1.56;
+          const ry1 = baseR * 0.56;
+          rctx.save();
+          rctx.rotate(rot1);
+          rctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          rctx.lineWidth = 1;
+          rctx.beginPath();
+          rctx.ellipse(0, 0, rx1, ry1, 0, 0, Math.PI * 2);
+          rctx.stroke();
+
+          // White satellite dot
+          const a1 = t * 0.55 + 1.4;
+          const dx1 = Math.cos(a1) * rx1;
+          const dy1 = Math.sin(a1) * ry1;
+          rctx.fillStyle = '#ffffff';
+          rctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
+          rctx.shadowBlur = 12;
+          rctx.beginPath();
+          rctx.arc(dx1, dy1, 7.5, 0, Math.PI * 2);
+          rctx.fill();
+          rctx.restore();
+
+          // Ring 2
+          const rot2 = 0.52 + Math.cos(t * 0.14) * 0.06;
+          const rx2 = baseR * 1.92;
+          const ry2 = baseR * 0.24;
+          rctx.save();
+          rctx.rotate(rot2);
+          rctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
+          rctx.lineWidth = 1;
+          rctx.beginPath();
+          rctx.ellipse(0, 0, rx2, ry2, 0, 0, Math.PI * 2);
+          rctx.stroke();
+
+          const a2 = -t * 0.42 + 0.6;
+          rctx.fillStyle = '#ffe5b4';
+          rctx.beginPath();
+          rctx.arc(Math.cos(a2) * rx2, Math.sin(a2) * ry2, 2.8, 0, Math.PI * 2);
+          rctx.fill();
+          rctx.restore();
+
+          rctx.restore();
+
+          t += 0.016;
+          if (!reducedMotion) requestAnimationFrame(renderScene);
+        }
+        renderScene();
+      }
+
+      // 11. Copy email & Resume placeholder action
+      document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('muthinenibhagavan@gmail.com');
+          showToast('Email copied: muthinenibhagavan@gmail.com');
+        } catch {
+          showToast('Email: muthinenibhagavan@gmail.com');
+        }
+      });
+
+      document.getElementById('resumeBtn').addEventListener('click', () => {
+        showToast('Add your Resume PDF file or URL to enable download.');
+      });
+    })();
+  </script>
+</body>
+</html>
