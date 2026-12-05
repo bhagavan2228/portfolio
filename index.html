@@ -15,16 +15,18 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #07070a;
-      --bg-elev: #0e0e13;
-      --surface: rgba(20, 20, 27, 0.62);
-      --surface-strong: rgba(24, 24, 32, 0.86);
-      --line: rgba(255, 255, 255, 0.08);
-      --line-strong: rgba(255, 255, 255, 0.16);
+      --bg: #030305;
+      --bg-elev: #0a0a0f;
+      --surface: rgba(18, 18, 26, 0.42);
+      --surface-strong: rgba(16, 16, 24, 0.48);
+      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.068) 0%, rgba(12, 12, 18, 0.40) 100%);
+      --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 24px 64px -24px rgba(0, 0, 0, 0.85);
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.19);
       --fg: #f2f0eb;
-      --fg-dim: #a9a7b0;
-      --muted: #6f6d78;
-      --ink-dark: #0b0b10;
+      --fg-dim: #b4b2bc;
+      --muted: #767480;
+      --ink-dark: #07070a;
       --accent: #b3a4ff;
       --accent-deep: #6d5bff;
       --warm: #ff8f6b;
@@ -107,9 +109,7 @@
     .scene-fallback {
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(36vw 36vw at 74% 44%, rgba(109, 91, 255, 0.08), transparent 70%),
-        radial-gradient(24vw 24vw at 22% 52%, rgba(179, 164, 255, 0.04), transparent 70%);
+      background: #030305;
     }
 
     #orbCanvas,
@@ -126,7 +126,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+      background: radial-gradient(120% 90% at 50% 45%, transparent 62%, rgba(0, 0, 0, 0.72) 100%);
     }
 
     .grain {
@@ -136,7 +136,7 @@
       height: 200%;
       pointer-events: none;
       z-index: 2;
-      opacity: 0.065;
+      opacity: 0.032;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       animation: grainShift 0.8s steps(6, end) infinite;
     }
@@ -329,7 +329,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(rgba(8, 8, 11, 0.86), rgba(8, 8, 11, 0));
+      background: linear-gradient(rgba(3, 3, 5, 0.86), rgba(3, 3, 5, 0));
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.35s ease;
@@ -368,12 +368,13 @@
       display: flex;
       align-items: center;
       gap: 0.25rem;
-      background: rgba(14, 14, 19, 0.62);
+      background: var(--glass-bg);
       border: 1px solid var(--line);
       border-radius: 999px;
       padding: 0.35rem;
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
     }
 
     .nav__links a {
@@ -408,9 +409,10 @@
       height: 38px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(14, 14, 19, 0.62);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--glass-bg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
       color: var(--fg-dim);
       display: inline-flex;
       align-items: center;
@@ -526,8 +528,10 @@
       padding: 0.45rem 0.95rem;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(14, 14, 19, 0.55);
-      backdrop-filter: blur(12px);
+      background: var(--glass-bg);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
       font-family: var(--font-mono);
       font-size: 0.72rem;
       text-transform: uppercase;
@@ -761,7 +765,10 @@
       padding: 0.5rem 0.95rem;
       border: 1px solid var(--line);
       border-radius: 999px;
-      background: var(--surface);
+      background: var(--glass-bg);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--fg-dim);
@@ -894,8 +901,19 @@
     }
 
     .stat {
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--line);
+      padding: 1.65rem 1.75rem;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: var(--glass-bg);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      transition: border-color 0.3s ease, transform 0.3s var(--ease-out);
+    }
+
+    .stat:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
     }
 
     .stat__num {
@@ -950,10 +968,13 @@
       top: 50%;
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      padding: 0.34rem 0.78rem;
+      padding: 0.36rem 0.82rem;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(14, 14, 19, 0.75);
+      background: rgba(14, 14, 22, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: var(--fg);
       white-space: nowrap;
       will-change: transform, opacity;
@@ -966,7 +987,17 @@
     }
 
     .skill-groups {
-      border-top: 1px solid var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.25rem clamp(1.15rem, 2.5vw, 1.85rem);
+      background: var(--glass-bg);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+    }
+
+    .skill-group:last-child {
+      border-bottom: none;
     }
 
     .skill-group {
@@ -1024,12 +1055,13 @@
     }
 
     .exp-card {
-      background: var(--surface);
+      background: var(--glass-bg);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: clamp(1.75rem, 3.5vw, 2.75rem);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
     }
 
     .exp-card__head {
@@ -1157,8 +1189,8 @@
       --hue: #8f7bff;
       position: sticky;
       top: calc(92px + var(--stack, 0) * 18px);
-      background: var(--surface-strong);
-      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.075) 0%, rgba(10, 10, 16, 0.50) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: var(--radius);
       padding: clamp(1.5rem, 3vw, 2.5rem);
       display: grid;
@@ -1166,9 +1198,9 @@
       gap: clamp(1.5rem, 3.5vw, 3rem);
       align-items: stretch;
       overflow: hidden;
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 30px 90px -30px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(28px) saturate(170%);
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 30px 90px -30px rgba(0, 0, 0, 0.85);
       transition: transform 0.35s var(--ease-out), border-color 0.3s ease;
     }
 
@@ -1355,8 +1387,11 @@
       position: relative;
       z-index: 3;
       border-radius: 20px;
-      border: 1px solid var(--line);
-      background: rgba(8, 8, 12, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(6, 6, 10, 0.56);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
       padding: 1.25rem;
       display: flex;
       flex-direction: column;
@@ -1509,9 +1544,24 @@
     .timeline {
       list-style: none;
       position: relative;
-      padding-left: 1.8rem;
-      border-left: 1px solid var(--line);
+      padding: 1.5rem 1.75rem 1.5rem 2.6rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--glass-bg);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       margin-bottom: clamp(4rem, 7vw, 6rem);
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 1.45rem;
+      top: 1.85rem;
+      bottom: 1.85rem;
+      width: 1px;
+      background: var(--line-strong);
     }
 
     .timeline__item {
@@ -1520,20 +1570,22 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 1.5rem;
-      padding-bottom: 1.75rem;
-      margin-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
       border-bottom: 1px solid var(--line);
       flex-wrap: wrap;
     }
 
     .timeline__item:last-child {
       margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
     }
 
     .timeline__item::before {
       content: "";
       position: absolute;
-      left: calc(-1.8rem - 5px);
+      left: -1.42rem;
       top: 0.45rem;
       width: 9px;
       height: 9px;
@@ -1572,8 +1624,18 @@
     /* Interactive Hover-Flip List (Achievements & Certifications) */
     .ach__list {
       list-style: none;
-      border-top: 1px solid var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--glass-bg);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
       margin-bottom: clamp(3rem, 5vw, 4.5rem);
+    }
+
+    .ach__row:last-child {
+      border-bottom: none;
     }
 
     .ach__row {
@@ -1711,8 +1773,11 @@
       height: 64px;
       padding: 0 1.6rem;
       border-radius: 999px;
-      background: rgba(14, 14, 19, 0.6);
+      background: var(--glass-bg);
       border: 1px solid var(--line-strong);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
       font-family: var(--font-mono);
       font-size: 0.75rem;
       letter-spacing: 0.08em;
@@ -1725,7 +1790,7 @@
     .contact__copy:hover {
       border-color: var(--fg);
       color: var(--fg);
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .contact__strip {
@@ -1733,8 +1798,13 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--glass-bg);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
     }
 
     .contact__cell {
@@ -2990,7 +3060,7 @@
         });
       }
 
-      // 10. Liquid-Chrome 3D Raymarched Orb (WebGL) + Orbital Rings (2D)
+      // 10. Reactive Liquid-Chrome 3D Raymarched Orb (WebGL) + Orbital Rings (2D)
       const orbCanvas = document.getElementById('orbCanvas');
       const ringCanvas = document.getElementById('ringCanvas');
       if (orbCanvas && ringCanvas) {
@@ -2998,7 +3068,7 @@
         let w = 0, h = 0, dpr = 1;
 
         const gl = orbCanvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
-        let prog = null, uResLoc = null, uOrbLoc = null, uTimeLoc = null;
+        let prog = null, uResLoc = null, uOrbLoc = null, uTimeLoc = null, uMouseLoc = null, uPulseLoc = null;
 
         if (gl) {
           const vsSrc = `
@@ -3012,18 +3082,37 @@
             uniform vec2 uRes;
             uniform vec3 uOrb;
             uniform float uTime;
+            uniform vec2 uMouse;
+            uniform float uPulse;
+
+            mat2 rot(float a) {
+              float c = cos(a), s = sin(a);
+              return mat2(c, -s, s, c);
+            }
 
             float mapBlob(vec3 q) {
-              float t = uTime * 0.65;
-              float n1 = sin(q.x * 2.5 + t) * cos(q.y * 2.2 - t * 0.85) * sin(q.z * 2.1 + t * 0.6);
-              float n2 = sin(q.y * 3.3 - q.z * 2.6 + t * 0.9) * 0.55;
-              float n3 = cos(q.z * 3.7 + q.x * 2.8 - t * 0.7) * 0.45;
-              float d = length(q) - 0.94;
-              return d + 0.095 * n1 + 0.065 * n2 + 0.045 * n3;
+              // Tilt/rotate the 3D blob toward the user's pointer
+              q.xz *= rot(uMouse.x * 0.55);
+              q.yz *= rot(-uMouse.y * 0.55);
+
+              float t = uTime * 0.82;
+              // Deeper organic sculpted liquid-chrome ridges
+              float n1 = sin(q.x * 2.4 + t) * cos(q.y * 2.1 - t * 0.8) * sin(q.z * 2.0 + t * 0.65);
+              float n2 = sin(q.y * 3.1 - q.z * 2.5 + t * 0.95) * 0.62;
+              float n3 = cos(q.z * 3.8 + q.x * 2.9 - t * 0.72) * 0.48;
+
+              // Interactive cursor-pull bulge + elastic click/scroll ripple
+              vec3 mDir = normalize(vec3(uMouse.x, -uMouse.y, 0.72));
+              float mAlign = max(dot(normalize(q), mDir), 0.0);
+              float mBulge = pow(mAlign, 3.0) * (0.095 + 0.06 * length(uMouse));
+              float ripple = sin(length(q.xy - uMouse * 0.65) * 9.5 - uTime * 8.0) * 0.055 * uPulse;
+
+              float d = length(q) - 0.92;
+              return d + 0.145 * n1 + 0.088 * n2 + 0.055 * n3 - mBulge + ripple;
             }
 
             vec3 calcNormal(vec3 p) {
-              vec2 e = vec2(0.0025, -0.0025);
+              vec2 e = vec2(0.0028, -0.0028);
               return normalize(
                 e.xyy * mapBlob(p + e.xyy) +
                 e.yyx * mapBlob(p + e.yyx) +
@@ -3033,42 +3122,42 @@
             }
 
             vec3 studioChromeEnv(vec3 R, vec3 N) {
-              // Deep obsidian mirror-black base
-              vec3 col = vec3(0.012, 0.012, 0.020);
+              // Pure mirror-black chrome core
+              vec3 col = vec3(0.008, 0.008, 0.014);
 
-              // Curl warp on reflection vector for liquid-metal softbox bands
-              vec3 rw = normalize(R + 0.28 * sin(R.yzx * 3.2 + N * 1.4));
+              // Dynamic reflection warp responsive to surface folds & pointer
+              vec3 rw = normalize(R + 0.34 * sin(R.yzx * 3.4 + N * 1.65 + vec3(uMouse.x, -uMouse.y, 0.0) * 0.5));
 
-              // Top / upper-right crisp bright white softbox loop
-              float w1 = smoothstep(0.32, 0.52, dot(rw, normalize(vec3(0.18, 0.78, 0.55))));
-              float w2 = smoothstep(0.56, 0.72, dot(rw, normalize(vec3(0.55, 0.62, 0.35))));
-              float whiteMask = clamp(w1 + w2 * 0.8, 0.0, 1.0);
-              col = mix(col, vec3(0.97, 0.96, 0.98), whiteMask);
+              // Top curved bright white studio softbox ribbon + inner vertical ridge glint
+              float wTop = smoothstep(0.30, 0.48, dot(rw, normalize(vec3(0.10, 0.84, 0.48))));
+              float wRidge = smoothstep(0.60, 0.78, dot(rw, normalize(vec3(0.22, 0.12, 0.96))));
+              col = mix(col, vec3(0.99, 0.98, 1.00), clamp(wTop + wRidge * 0.9, 0.0, 1.0));
 
-              // Left luminous lavender-violet reflection lobe
-              float lavDot = dot(rw, normalize(vec3(-0.84, 0.06, 0.48)));
-              float lavSoft = smoothstep(0.14, 0.46, lavDot);
-              float lavCore = smoothstep(0.36, 0.56, lavDot);
-              col = mix(col, vec3(0.45, 0.34, 0.98), lavSoft * 0.85);
-              col = mix(col, vec3(0.83, 0.74, 1.00), lavCore);
+              // Left luminous lavender-periwinkle softbox panel
+              float lavDot = dot(rw, normalize(vec3(-0.88, 0.08, 0.44)));
+              float lavHalo = smoothstep(0.14, 0.42, lavDot);
+              float lavCore = smoothstep(0.32, 0.52, lavDot);
+              col = mix(col, vec3(0.42, 0.31, 0.99), lavHalo * 0.92);
+              col = mix(col, vec3(0.84, 0.76, 1.00), lavCore);
 
-              // Bottom electric cyan-ice reflection lobe
-              float cyanDot = dot(rw, normalize(vec3(0.12, -0.78, 0.56)));
-              float cyanSoft = smoothstep(0.18, 0.46, cyanDot);
-              float cyanCore = smoothstep(0.38, 0.58, cyanDot);
-              col = mix(col, vec3(0.08, 0.46, 0.74), cyanSoft * 0.88);
-              col = mix(col, vec3(0.62, 0.93, 1.00), cyanCore);
+              // Bottom crisp cyan-ice reflection loop (ringed reflection!)
+              float cyanDot = dot(rw, normalize(vec3(0.06, -0.82, 0.52)));
+              float cyanRing = smoothstep(0.26, 0.46, cyanDot) * (1.0 - 0.55 * smoothstep(0.58, 0.74, cyanDot));
+              col = mix(col, vec3(0.10, 0.52, 0.82), smoothstep(0.18, 0.42, cyanDot) * 0.75);
+              col = mix(col, vec3(0.68, 0.95, 1.00), cyanRing);
 
-              // Right warm peach-coral reflection lobe
-              float peachDot = dot(rw, normalize(vec3(0.86, -0.10, 0.42)));
-              float peachSoft = smoothstep(0.16, 0.44, peachDot);
-              float peachCore = smoothstep(0.34, 0.54, peachDot);
-              col = mix(col, vec3(0.78, 0.36, 0.22), peachSoft * 0.85);
-              col = mix(col, vec3(1.00, 0.78, 0.64), peachCore);
+              // Right warm peach-coral softbox panel + upper-right warm glint
+              float peachDot = dot(rw, normalize(vec3(0.88, -0.14, 0.38)));
+              float peachHalo = smoothstep(0.14, 0.40, peachDot);
+              float peachCore = smoothstep(0.32, 0.52, peachDot);
+              float peachTop = smoothstep(0.66, 0.82, dot(rw, normalize(vec3(0.58, 0.34, 0.72))));
+              col = mix(col, vec3(0.84, 0.38, 0.22), peachHalo * 0.90);
+              col = mix(col, vec3(1.00, 0.78, 0.64), clamp(peachCore + peachTop * 0.85, 0.0, 1.0));
 
-              // Sharp studio specular hotspot
-              float spec = pow(max(dot(R, normalize(vec3(0.42, 0.72, 0.55))), 0.0), 36.0);
-              col += vec3(0.95, 0.95, 1.0) * spec * 0.55;
+              // Sharp studio specular hotspot reactive to cursor
+              vec3 lightDir = normalize(vec3(0.35 + uMouse.x * 0.4, 0.72 - uMouse.y * 0.4, 0.58));
+              float spec = pow(max(dot(R, lightDir), 0.0), 42.0);
+              col += vec3(1.0) * spec * 0.65;
 
               return col;
             }
@@ -3077,26 +3166,26 @@
               vec2 orbPx = vec2(uOrb.x * uRes.x, (1.0 - uOrb.y) * uRes.y);
               vec2 p = (gl_FragCoord.xy - orbPx) / max(uOrb.z, 1.0);
               float r2 = dot(p, p);
-              if (r2 > 2.25) {
+              if (r2 > 2.6) {
                 gl_FragColor = vec4(0.0);
                 return;
               }
 
-              vec3 ro = vec3(0.0, 0.0, 3.15);
-              vec3 rd = normalize(vec3(p * 1.06, -2.05));
+              vec3 ro = vec3(0.0, 0.0, 3.2);
+              vec3 rd = normalize(vec3(p * 1.08, -2.05));
 
-              float t = 1.4;
+              float t = 1.2;
               bool hit = false;
               float d = 0.0;
-              for (int i = 0; i < 48; i++) {
+              for (int i = 0; i < 56; i++) {
                 vec3 pos = ro + rd * t;
                 d = mapBlob(pos);
-                if (d < 0.0022) {
+                if (d < 0.0020) {
                   hit = true;
                   break;
                 }
-                t += d * 0.72;
-                if (t > 4.6) break;
+                t += d * 0.62;
+                if (t > 4.8) break;
               }
 
               if (!hit) {
@@ -3112,11 +3201,11 @@
               vec3 col = studioChromeEnv(R, N);
 
               // Crisp Fresnel rim light
-              float fres = pow(1.0 - max(dot(N, V), 0.0), 3.1);
-              col = mix(col, vec3(0.82, 0.78, 0.98), fres * 0.78);
+              float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+              col = mix(col, vec3(0.84, 0.80, 0.99), fres * (0.76 + 0.18 * uPulse));
 
               // Smooth anti-aliased edge
-              float edge = smoothstep(0.02, 0.24, max(dot(N, V), 0.0));
+              float edge = smoothstep(0.02, 0.22, max(dot(N, V), 0.0));
               gl_FragColor = vec4(col, edge);
             }
           `;
@@ -3147,6 +3236,8 @@
               uResLoc = gl.getUniformLocation(prog, 'uRes');
               uOrbLoc = gl.getUniformLocation(prog, 'uOrb');
               uTimeLoc = gl.getUniformLocation(prog, 'uTime');
+              uMouseLoc = gl.getUniformLocation(prog, 'uMouse');
+              uPulseLoc = gl.getUniformLocation(prog, 'uPulse');
               gl.enable(gl.BLEND);
               gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
             } else {
@@ -3171,31 +3262,55 @@
         resize();
         window.addEventListener('resize', resize);
 
-        const stars = Array.from({ length: 48 }, () => ({
+        const stars = Array.from({ length: 52 }, () => ({
           x: Math.random(),
           y: Math.random(),
-          r: 0.6 + Math.random() * 1.15,
+          r: 0.55 + Math.random() * 1.15,
           a: 0.14 + Math.random() * 0.34,
           tint: Math.random() > 0.7 ? '179,164,255' : '242,240,235'
         }));
 
         const targets = {
-          hero: { x: 0.76, y: 0.43, r: 0.20 },
+          hero: { x: 0.76, y: 0.43, r: 0.21 },
           about: { x: 0.17, y: 0.48, r: 0.16 },
-          toolkit: { x: 0.24, y: 0.52, r: 0.14 },
-          experience: { x: 0.77, y: 0.50, r: 0.18 },
-          work: { x: 0.85, y: 0.26, r: 0.13 },
+          toolkit: { x: 0.24, y: 0.52, r: 0.15 },
+          experience: { x: 0.77, y: 0.50, r: 0.19 },
+          work: { x: 0.85, y: 0.26, r: 0.14 },
           education: { x: 0.82, y: 0.48, r: 0.15 },
           contact: { x: 0.50, y: 0.46, r: 0.22 }
         };
 
-        let cur = { x: 0.76, y: 0.43, r: 0.20 };
+        let cur = { x: 0.76, y: 0.43, r: 0.21 };
         let goal = targets.hero;
         let pointerX = 0, pointerY = 0;
+        let targetNormX = 0, targetNormY = 0;
+        let smoothNormX = 0, smoothNormY = 0;
+        let pulse = 0;
+        let prevScrollY = window.scrollY;
+        let scrollBoost = 0;
 
         window.addEventListener('mousemove', (e) => {
-          pointerX = (e.clientX / w - 0.5) * 20;
-          pointerY = (e.clientY / h - 0.5) * 20;
+          pointerX = (e.clientX / w - 0.5) * 32;
+          pointerY = (e.clientY / h - 0.5) * 32;
+          const ox = cur.x * w;
+          const oy = cur.y * h;
+          targetNormX = Math.max(-1.4, Math.min(1.4, (e.clientX - ox) / Math.max(w * 0.35, 220)));
+          targetNormY = Math.max(-1.4, Math.min(1.4, (e.clientY - oy) / Math.max(h * 0.35, 220)));
+          const dist = Math.hypot(e.clientX - ox, e.clientY - oy);
+          if (dist < Math.min(w, h) * cur.r * 1.45) {
+            pulse = Math.max(pulse, 0.45);
+          }
+        }, { passive: true });
+
+        window.addEventListener('pointerdown', () => {
+          pulse = 1.0;
+        }, { passive: true });
+
+        window.addEventListener('scroll', () => {
+          const dy = Math.abs(window.scrollY - prevScrollY);
+          prevScrollY = window.scrollY;
+          scrollBoost = Math.min(0.08, dy * 0.0012);
+          pulse = Math.max(pulse, Math.min(0.65, dy * 0.015));
         }, { passive: true });
 
         const orbSections = document.querySelectorAll('[data-orb]');
@@ -3211,13 +3326,18 @@
 
         let t = 0;
         function renderScene() {
-          cur.x += (goal.x - cur.x) * 0.045;
-          cur.y += (goal.y - cur.y) * 0.045;
-          cur.r += (goal.r - cur.r) * 0.045;
+          cur.x += (goal.x - cur.x) * 0.055;
+          cur.y += (goal.y - cur.y) * 0.055;
+          cur.r += (goal.r - cur.r) * 0.055;
+
+          smoothNormX += (targetNormX - smoothNormX) * 0.085;
+          smoothNormY += (targetNormY - smoothNormY) * 0.085;
+          pulse *= 0.94;
+          scrollBoost *= 0.90;
 
           const cx = cur.x * w + pointerX;
           const cy = cur.y * h + pointerY;
-          const baseR = Math.min(w, h) * cur.r;
+          const baseR = Math.min(w, h) * (cur.r + pulse * 0.012);
 
           if (gl && prog) {
             gl.clearColor(0, 0, 0, 0);
@@ -3225,16 +3345,18 @@
             gl.uniform2f(uResLoc, orbCanvas.width, orbCanvas.height);
             gl.uniform3f(uOrbLoc, cx / w, cy / h, baseR * dpr);
             gl.uniform1f(uTimeLoc, t);
+            gl.uniform2f(uMouseLoc, smoothNormX, smoothNormY);
+            gl.uniform1f(uPulseLoc, pulse);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
           }
 
           rctx.clearRect(0, 0, w, h);
 
-          // Crisp subtle starfield
+          // Crisp subtle starfield with slight parallax
           for (const s of stars) {
             rctx.fillStyle = `rgba(${s.tint}, ${s.a})`;
             rctx.beginPath();
-            rctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+            rctx.arc(s.x * w - pointerX * 0.22, s.y * h - pointerY * 0.22, s.r, 0, Math.PI * 2);
             rctx.fill();
           }
 
@@ -3245,7 +3367,7 @@
             fb.addColorStop(0, '#f2f0eb');
             fb.addColorStop(0.25, '#b3a4ff');
             fb.addColorStop(0.65, '#0c0c14');
-            fb.addColorStop(1, '#07070a');
+            fb.addColorStop(1, '#030305');
             rctx.fillStyle = fb;
             rctx.beginPath();
             rctx.arc(cx, cy, baseR, 0, Math.PI * 2);
@@ -3258,51 +3380,51 @@
           rctx.translate(cx, cy);
 
           // Ring 1
-          const rot1 = -0.22 + Math.sin(t * 0.18) * 0.08;
-          const rx1 = baseR * 1.56;
-          const ry1 = baseR * 0.56;
+          const rot1 = -0.22 + Math.sin(t * 0.18) * 0.08 + smoothNormY * 0.14;
+          const rx1 = baseR * (1.56 + pulse * 0.06);
+          const ry1 = baseR * (0.56 + Math.abs(smoothNormY) * 0.08);
           rctx.save();
           rctx.rotate(rot1);
-          rctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          rctx.strokeStyle = `rgba(255, 255, 255, ${(0.14 + pulse * 0.14).toFixed(3)})`;
           rctx.lineWidth = 1;
           rctx.beginPath();
           rctx.ellipse(0, 0, rx1, ry1, 0, 0, Math.PI * 2);
           rctx.stroke();
 
           // White satellite dot
-          const a1 = t * 0.55 + 1.4;
+          const a1 = t * 0.62 + 1.4;
           const dx1 = Math.cos(a1) * rx1;
           const dy1 = Math.sin(a1) * ry1;
           rctx.fillStyle = '#ffffff';
-          rctx.shadowColor = 'rgba(255, 255, 255, 0.8)';
-          rctx.shadowBlur = 12;
+          rctx.shadowColor = 'rgba(255, 255, 255, 0.9)';
+          rctx.shadowBlur = 14 + pulse * 10;
           rctx.beginPath();
-          rctx.arc(dx1, dy1, 7.5, 0, Math.PI * 2);
+          rctx.arc(dx1, dy1, 7.5 + pulse * 2.0, 0, Math.PI * 2);
           rctx.fill();
           rctx.restore();
 
           // Ring 2
-          const rot2 = 0.52 + Math.cos(t * 0.14) * 0.06;
-          const rx2 = baseR * 1.92;
+          const rot2 = 0.52 + Math.cos(t * 0.14) * 0.06 - smoothNormX * 0.14;
+          const rx2 = baseR * (1.92 + pulse * 0.08);
           const ry2 = baseR * 0.24;
           rctx.save();
           rctx.rotate(rot2);
-          rctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
+          rctx.strokeStyle = `rgba(255, 255, 255, ${(0.11 + pulse * 0.10).toFixed(3)})`;
           rctx.lineWidth = 1;
           rctx.beginPath();
           rctx.ellipse(0, 0, rx2, ry2, 0, 0, Math.PI * 2);
           rctx.stroke();
 
-          const a2 = -t * 0.42 + 0.6;
+          const a2 = -t * 0.48 + 0.6;
           rctx.fillStyle = '#ffe5b4';
           rctx.beginPath();
-          rctx.arc(Math.cos(a2) * rx2, Math.sin(a2) * ry2, 2.8, 0, Math.PI * 2);
+          rctx.arc(Math.cos(a2) * rx2, Math.sin(a2) * ry2, 3.0, 0, Math.PI * 2);
           rctx.fill();
           rctx.restore();
 
           rctx.restore();
 
-          t += 0.016;
+          t += 0.018 + scrollBoost + pulse * 0.015;
           if (!reducedMotion) requestAnimationFrame(renderScene);
         }
         renderScene();
