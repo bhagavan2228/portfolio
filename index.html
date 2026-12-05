@@ -1729,10 +1729,10 @@
     }
 
     .contact__strip {
-      max-width: 960px;
+      max-width: 1080px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
@@ -1906,6 +1906,19 @@
         position: relative;
         top: auto;
       }
+
+      .contact__strip {
+        grid-template-columns: 1fr;
+      }
+
+      .contact__cell {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .contact__cell:last-child {
+        border-bottom: none;
+      }
     }
 
     @media (max-width: 720px) {
@@ -2030,6 +2043,13 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path
               d="M4.98 3.5a2.48 2.48 0 1 0 0 4.96 2.48 2.48 0 0 0 0-4.96ZM3 9h4v12H3V9Zm7 0h3.84v1.64h.05c.53-1.01 1.84-2.08 3.79-2.08C21.74 8.56 22 11.23 22 14.7V21h-4v-5.58c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.95V21h-4V9Z" />
+          </svg>
+        </a>
+        <a href="https://leetcode.com/u/Bhagavan_muthineni/" target="_blank" rel="noopener noreferrer"
+          class="nav__icon-btn" aria-label="LeetCode profile" title="LeetCode">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M13.48 2.52a1.1 1.1 0 0 1 0 1.56l-5.6 5.6a1.1 1.1 0 0 1-1.56-1.56l5.6-5.6a1.1 1.1 0 0 1 1.56 0ZM16.83 7.64a1.1 1.1 0 0 1 0 1.56l-1.93 1.93h4.55a1.1 1.1 0 1 1 0 2.2h-4.55l1.93 1.93a1.1 1.1 0 1 1-1.56 1.56l-3.8-3.8a1.1 1.1 0 0 1 0-1.56l3.8-3.8a1.1 1.1 0 0 1 1.56 0ZM9.85 9.65a1.1 1.1 0 0 1 0 1.56l-3.07 3.07a4.3 4.3 0 0 0 6.08 6.08l2.58-2.58a1.1 1.1 0 1 1 1.56 1.56l-2.58 2.58a6.5 6.5 0 0 1-9.2-9.2l3.07-3.07a1.1 1.1 0 0 1 1.56 0Z" />
           </svg>
         </a>
       </div>
@@ -2628,14 +2648,16 @@
       </div>
       <ul class="ach__list">
         <li class="ach__row">
-          <div class="ach__row-top">
-            <span class="ach__idx">01</span>
-            <span class="ach__title">400+ LeetCode Problems</span>
-            <span class="ach__org">DSA · SQL · Java</span>
-            <span class="ach__tag">PROBLEM SOLVING</span>
-          </div>
-          <p class="ach__detail">Solved 400+ coding problems on LeetCode covering Data Structures &amp; Algorithms, SQL,
-            and Java.</p>
+          <a href="https://leetcode.com/u/Bhagavan_muthineni/" target="_blank" rel="noopener noreferrer" style="display: block;">
+            <div class="ach__row-top">
+              <span class="ach__idx">01</span>
+              <span class="ach__title">400+ LeetCode Problems</span>
+              <span class="ach__org">DSA · SQL · Java</span>
+              <span class="ach__tag">PROBLEM SOLVING ↗</span>
+            </div>
+            <p class="ach__detail">Solved 400+ coding problems on LeetCode covering Data Structures &amp; Algorithms, SQL,
+              and Java.</p>
+          </a>
         </li>
         <li class="ach__row">
           <div class="ach__row-top">
@@ -2693,6 +2715,12 @@
           class="contact__cell">
           <div class="contact__cell-label">LINKEDIN</div>
           <div class="contact__cell-val">Bhagavan Muthineni</div>
+          <span class="contact__cell-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://leetcode.com/u/Bhagavan_muthineni/" target="_blank" rel="noopener noreferrer"
+          class="contact__cell">
+          <div class="contact__cell-label">LEETCODE</div>
+          <div class="contact__cell-val">@Bhagavan_muthineni</div>
           <span class="contact__cell-arrow" aria-hidden="true">↗</span>
         </a>
         <a href="./Bhagavan_Muthineni_Resume.pdf" download="Bhagavan_Muthineni_Resume.pdf" target="_blank"
